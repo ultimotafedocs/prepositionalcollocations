@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prepositional Collocations Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#006B6B;--teal-light:#E0F4F4;--teal-mid:#009999;
+  --gold:#C8860A;--gold-light:#FFF8E7;
+  --bg:#f2f5f7;--white:#fff;
+  --text:#1a1a2e;--muted:#666;
+  --ok-bg:#d4edda;--ok-text:#155724;--ok-bd:#28a745;
+  --bad-bg:#f8d7da;--bad-text:#721c24;--bad-bd:#dc3545;
+  --radius:14px;--radius-sm:8px;
+}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:16px}
+.app{max-width:880px;margin:0 auto;padding:1.5rem 1rem 3rem}
+
+/* ── HEADER BANNER ── */
+.header-banner{
+  background:linear-gradient(135deg,#004f4f 0%,#006B6B 45%,#007f5f 100%);
+  border-radius:20px;padding:2rem 2rem 1.75rem;margin-bottom:2rem;
+  position:relative;overflow:hidden;
+  box-shadow:0 8px 32px rgba(0,107,107,.25);
+}
+.header-banner::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:200px;height:200px;border-radius:50%;
+  background:rgba(255,255,255,.06);
+}
+.header-banner::after{
+  content:'';position:absolute;bottom:-30px;left:30%;
+  width:140px;height:140px;border-radius:50%;
+  background:rgba(200,134,10,.12);
+}
+.banner-top{display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem;position:relative;z-index:1}
+.banner-emoji{font-size:2.2rem;line-height:1}
+.header-banner h1{
+  font-family:'Libre Baskerville',serif;
+  color:#fff;font-size:1.65rem;font-weight:700;line-height:1.2;
+}
+.banner-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem;position:relative;z-index:1}
+.banner-chip{
+  background:rgba(255,255,255,.15);color:rgba(255,255,255,.92);
+  font-size:.75rem;font-weight:700;padding:3px 11px;border-radius:20px;
+  letter-spacing:.4px;
+}
+.banner-sub{color:rgba(255,255,255,.8);font-size:.88rem;margin-top:.35rem;position:relative;z-index:1}
+
+/* ── SCORES ── */
+.score-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1.5rem}
+.score-card{
+  flex:1;min-width:120px;background:var(--white);
+  border:1px solid #e0e0e0;border-radius:12px;
+  padding:.75rem 1rem;text-align:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.05);
+}
+.score-card .num{font-size:1.7rem;font-weight:800;color:var(--teal)}
+.score-card .lbl{font-size:.72rem;color:var(--muted);margin-top:2px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.progress-bar-wrap{background:#dde4e4;border-radius:10px;height:9px;margin:.5rem 0 1.5rem;overflow:hidden}
+.progress-bar{background:linear-gradient(90deg,var(--teal),var(--teal-mid));height:100%;border-radius:10px;transition:width .4s}
+
+/* ── NAV ── */
+.section-nav{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.nav-btn{
+  background:var(--white);border:1.5px solid #ccc;border-radius:var(--radius-sm);
+  padding:.42rem 1rem;font-size:.85rem;cursor:pointer;color:var(--muted);
+  transition:all .15s;font-family:'Nunito',sans-serif;font-weight:700;
+}
+.nav-btn:hover,.nav-btn.active{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* ── SECTION BLOCKS ── */
+.section-block{background:var(--white);border:1px solid #e0e0e0;border-radius:var(--radius);padding:1.6rem;margin-bottom:1.75rem;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.section-tag{display:inline-block;background:var(--teal-light);color:var(--teal);font-size:.72rem;font-weight:800;padding:4px 12px;border-radius:20px;margin-bottom:.6rem;letter-spacing:.6px;text-transform:uppercase}
+h2{font-family:'Libre Baskerville',serif;font-size:1.15rem;font-weight:700;color:var(--teal);margin-bottom:.6rem}
+h3{font-size:.95rem;font-weight:800;color:var(--gold);margin-bottom:.5rem}
+.subtitle{color:var(--muted);font-size:.88rem;margin-bottom:1.1rem}
+
+/* ── Q BLOCKS ── */
+.q-block{background:#f7f9fb;border:1px solid #e8eaf0;border-radius:10px;padding:1rem 1.1rem;margin-bottom:.9rem}
+.q-block p{font-size:.93rem;margin-bottom:.6rem;color:var(--text)}
+.q-label{display:inline-block;background:var(--teal);color:#fff;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:20px;margin-bottom:.5rem;letter-spacing:.4px}
+
+/* ── OPTIONS ── */
+.options{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.opt-btn{
+  background:var(--white);border:1.5px solid #ccc;border-radius:var(--radius-sm);
+  padding:.42rem .9rem;font-size:.87rem;cursor:pointer;transition:all .15s;
+  color:var(--text);font-family:'Nunito',sans-serif;font-weight:600;
+}
+.opt-btn:hover:not(.locked){border-color:var(--teal);background:var(--teal-light)}
+.opt-btn.correct{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-text);font-weight:700}
+.opt-btn.wrong{background:var(--bad-bg);border-color:var(--bad-bd);color:var(--bad-text)}
+.opt-btn.locked{cursor:default;opacity:.7}
+
+/* ── FEEDBACK ── */
+.feedback{font-size:.82rem;margin-top:.55rem;padding:.45rem .7rem;border-radius:7px;display:none;font-weight:600}
+.feedback.show{display:block}
+.feedback.ok{background:var(--ok-bg);color:var(--ok-text)}
+.feedback.bad{background:var(--bad-bg);color:var(--bad-text)}
+.feedback.info{background:var(--gold-light);color:#7a5000}
+
+/* ── INPUTS / SELECT ── */
+.blank-input{
+  border:none;border-bottom:2.5px solid var(--teal);background:transparent;
+  width:130px;padding:.1rem .3rem;font-size:.95rem;color:var(--teal);
+  outline:none;text-align:center;font-family:'Nunito',sans-serif;font-weight:700;
+}
+.blank-input:focus{border-bottom-color:var(--gold)}
+.blank-input.correct-input{border-bottom-color:var(--ok-bd);color:var(--ok-text)}
+.blank-input.wrong-input{border-bottom-color:var(--bad-bd);color:var(--bad-text)}
+.check-btn{
+  background:var(--teal);color:#fff;border:none;border-radius:var(--radius-sm);
+  padding:.45rem 1.1rem;font-size:.87rem;cursor:pointer;margin-top:.5rem;
+  transition:background .15s;font-family:'Nunito',sans-serif;font-weight:700;
+}
+.check-btn:hover{background:#00504f}
+.check-btn:disabled{background:#aaa;cursor:default}
+
+/* ── MATCHING ── */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.match-left,.match-right{display:flex;flex-direction:column;gap:.5rem}
+.match-item{
+  padding:.55rem .85rem;border:1.5px solid #ccc;border-radius:var(--radius-sm);
+  background:var(--white);font-size:.87rem;color:var(--text);
+  cursor:pointer;transition:all .15s;text-align:left;font-family:'Nunito',sans-serif;font-weight:600;
+}
+.match-item:hover:not(.locked){border-color:var(--teal);background:var(--teal-light)}
+.match-item.selected{border-color:var(--gold);background:var(--gold-light);color:#7a5000;font-weight:700}
+.match-item.matched-ok{border-color:var(--ok-bd);background:var(--ok-bg);color:var(--ok-text);cursor:default}
+.match-item.matched-bad{border-color:var(--bad-bd);background:var(--bad-bg);color:var(--bad-text)}
+.match-item.locked{cursor:default}
+
+/* ── DIALOGUE ── */
+.dialogue-box{
+  background:#f0f8f8;border-left:4px solid var(--teal);
+  border-radius:0 12px 12px 0;padding:1.1rem 1.2rem;margin-bottom:.8rem;
+}
+.dialogue-line{display:flex;gap:.65rem;margin-bottom:.6rem;align-items:flex-start;font-size:.91rem}
+.speaker{font-weight:800;min-width:64px;color:var(--teal)}
+.speaker.b{color:var(--gold)}
+.line-text{flex:1;color:var(--text)}
+select.inline-sel{
+  border:none;border-bottom:2.5px solid var(--teal);background:transparent;
+  font-size:.91rem;color:var(--teal);padding:0 .2rem;outline:none;cursor:pointer;
+  -webkit-appearance:none;-moz-appearance:none;min-width:90px;
+  font-family:'Nunito',sans-serif;font-weight:700;
+}
+select.inline-sel.correct-sel{border-bottom-color:var(--ok-bd);color:var(--ok-text)}
+select.inline-sel.wrong-sel{border-bottom-color:var(--bad-bd);color:var(--bad-text)}
+
+/* ── RESPONSE GRID ── */
+.resp-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
+.resp-opt{
+  background:var(--white);border:1.5px solid #ccc;border-radius:var(--radius-sm);
+  padding:.65rem .9rem;font-size:.87rem;cursor:pointer;transition:all .15s;
+  color:var(--text);text-align:left;font-family:'Nunito',sans-serif;font-weight:600;
+}
+.resp-opt:hover:not(.locked){border-color:var(--teal);background:var(--teal-light)}
+.resp-opt.correct{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-text);font-weight:700}
+.resp-opt.wrong{background:var(--bad-bg);border-color:var(--bad-bd);color:var(--bad-text)}
+.resp-opt.locked{cursor:default;opacity:.75}
+
+/* ── TIPS ── */
+.aus-tip{
+  background:var(--gold-light);border:1px solid #f0cc80;
+  border-radius:var(--radius-sm);padding:.65rem .95rem;
+  font-size:.82rem;color:#7a5000;margin-top:.6rem;font-weight:600;
+}
+.aus-tip .tip-icon{margin-right:.3rem}
+
+/* ── ANSWER KEY ── */
+.key-section{background:var(--white);border:1px solid #e0e0e0;border-radius:var(--radius);padding:1.5rem;margin-top:2rem}
+.key-section h2{color:#4A4A8A}
+.key-row{display:flex;gap:.5rem;align-items:baseline;padding:.38rem 0;border-bottom:.5px solid #f0f0f0;font-size:.87rem}
+.key-row:last-child{border:none}
+.key-num{color:#aaa;min-width:22px;font-size:.8rem}
+.key-ans{font-weight:800;color:var(--teal);min-width:150px}
+.key-note{color:#555;font-size:.81rem}
+
+/* ── COMPLETION ── */
+.completion-banner{
+  background:linear-gradient(135deg,var(--teal),var(--gold));
+  color:#fff;border-radius:var(--radius);padding:1.4rem 1.6rem;
+  text-align:center;margin-top:1.5rem;display:none;
+  box-shadow:0 6px 24px rgba(0,107,107,.2);
+}
+.completion-banner.show{display:block}
+.completion-banner h2{color:#fff;font-size:1.3rem}
+.completion-banner p{color:rgba(255,255,255,.92);font-size:.9rem;margin-top:.35rem}
+
+/* ── PART HEADER STRIPS ── */
+.part-header{
+  display:flex;align-items:center;gap:.75rem;
+  background:linear-gradient(90deg,var(--teal-light),transparent);
+  border-radius:10px;padding:.7rem 1rem;margin-bottom:1.1rem;
+}
+.part-header .ph-emoji{font-size:1.4rem}
+.part-header .ph-text{font-family:'Libre Baskerville',serif;font-size:1.1rem;font-weight:700;color:var(--teal)}
+.part-header .ph-sub{font-size:.8rem;color:var(--muted);margin-top:1px}
+
+@media(max-width:540px){.match-grid{grid-template-columns:1fr}.resp-grid{grid-template-columns:1fr}.banner-emoji{font-size:1.6rem}.header-banner h1{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ══════ HEADER ══════ -->
+<div class="header-banner">
+  <div class="banner-top">
+    <span class="banner-emoji">🦘</span>
+    <h1>Prepositional Collocations<br>Revision</h1>
+  </div>
+  <p class="banner-sub">✨ Sharpen your prepositions in real Australian English contexts</p>
+  <div class="banner-chips">
+    <span class="banner-chip">📚 EAL 2 – EAL 3</span>
+    <span class="banner-chip">🗣️ Speaking &amp; Writing</span>
+    <span class="banner-chip">🇦🇺 Australian English</span>
+    <span class="banner-chip">⚡ Instant feedback</span>
+  </div>
+</div>
+
+<div class="score-row">
+  <div class="score-card"><div class="num" id="sc-correct">0</div><div class="lbl">✅ Correct</div></div>
+  <div class="score-card"><div class="num" id="sc-pct">0%</div><div class="lbl">🎯 Score</div></div>
+  <div class="score-card"><div class="num" id="sc-remaining">28</div><div class="lbl">🔢 Left</div></div>
+</div>
+<div class="progress-bar-wrap"><div class="progress-bar" id="progress" style="width:0%"></div></div>
+
+<div class="section-nav" role="tablist">
+  <button class="nav-btn active" role="tab" aria-selected="true" onclick="showTab('p1',this)">🎯 Part 1: Controlled</button>
+  <button class="nav-btn" role="tab" aria-selected="false" onclick="showTab('p2',this)">💬 Part 2: Conversations</button>
+  <button class="nav-btn" role="tab" aria-selected="false" onclick="showTab('p3',this)">🗣️ Part 3: Communicative</button>
+  <button class="nav-btn" role="tab" aria-selected="false" onclick="showTab('anskey',this)">🔑 Answer Key</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PART 1 - CONTROLLED PRACTICE
+════════════════════════════════════════════════════════ -->
+<div id="p1" class="section-block">
+  <div class="section-tag">Part 1</div>
+  <div class="part-header">
+    <span class="ph-emoji">🎯</span>
+    <div><div class="ph-text">Controlled practice</div><div class="ph-sub">Build accuracy with targeted exercises</div></div>
+  </div>
+  <p class="subtitle">Choose the correct preposition or match the phrases. Read each sentence carefully — the Australian context is a big clue! 🇦🇺</p>
+
+  <!-- 1A Multiple Choice -->
+  <h3>1A 🔤 Multiple choice</h3>
+
+  <div class="q-block" id="q1">
+    <p><strong>1.</strong> My cousin has just moved to Geelong and is finding it hard to cope <span>___</span> the cold winters down there.</p>
+    <div class="options">
+      <button class="opt-btn" onclick="checkMC(this,'q1','with','with')">with</button>
+      <button class="opt-btn" onclick="checkMC(this,'q1','about','with')">about</button>
+      <button class="opt-btn" onclick="checkMC(this,'q1','for','with')">for</button>
+      <button class="opt-btn" onclick="checkMC(this,'q1','on','with')">on</button>
+    </div>
+    <div class="feedback" id="q1-fb"></div>
+  </div>
+
+  <div class="q-block" id="q2">
+    <p><strong>2.</strong> Have you heard? Priya got the job. She has been applying <span>___</span> positions in the public service for months.</p>
+    <div class="options">
+      <button class="opt-btn" onclick="checkMC(this,'q2','on','for')">on</button>
+      <button class="opt-btn" onclick="checkMC(this,'q2','for','for')">for</button>
+      <button class="opt-btn" onclick="checkMC(this,'q2','to','for')">to</button>
+      <button class="opt-btn" onclick="checkMC(this,'q2','at','for')">at</button>
+    </div>
+    <div class="feedback" id="q2-fb"></div>
+  </div>
+
+  <div class="q-block" id="q3">
+    <p><strong>3.</strong> My neighbour is really good <span>___</span> fixing things around the house — you should ask him about the dodgy tap.</p>
+    <div class="options">
+      <button class="opt-btn" onclick="checkMC(this,'q3','for','at')">for</button>
+      <button class="opt-btn" onclick="checkMC(this,'q3','in','at')">in</button>
+      <button class="opt-btn" onclick="checkMC(this,'q3','at','at')">at</button>
+      <button class="opt-btn" onclick="checkMC(this,'q3','about','at')">about</button>
+    </div>
+    <div class="feedback" id="q3-fb"></div>
+  </div>
+
+  <div class="q-block" id="q4">
+    <p><strong>4.</strong> Dad is so proud <span>___</span> my sister — she just finished her nursing degree at Monash.</p>
+    <div class="options">
+      <button class="opt-btn" onclick="checkMC(this,'q4','for','of')">for</button>
+      <button class="opt-btn" onclick="checkMC(this,'q4','of','of')">of</button>
+      <button class="opt-btn" onclick="checkMC(this,'q4','about','of')">about</button>
+      <button class="opt-btn" onclick="checkMC(this,'q4','with','of')">with</button>
+    </div>
+    <div class="feedback" id="q4-fb"></div>
+  </div>
+
+  <div class="q-block" id="q5">
+    <p><strong>5.</strong> We finally arrived <span>___</span> Brisbane after a two-day road trip from Adelaide. Absolutely worth it.</p>
+    <div class="options">
+      <button class="opt-btn" onclick="checkMC(this,'q5','at','in')">at</button>
+      <button class="opt-btn" onclick="checkMC(this,'q5','to','in')">to</button>
+      <button class="opt-btn" onclick="checkMC(this,'q5','in','in')">in</button>
+      <button class="opt-btn" onclick="checkMC(this,'q5','on','in')">on</button>
+    </div>
+    <div class="feedback" id="q5-fb"></div>
+    <div class="aus-tip"><span class="tip-icon">📍</span><strong>Tip:</strong> Use <em>arrive in</em> for cities and countries. Use <em>arrive at</em> for specific places like a station or school.</div>
+  </div>
+
+  <div class="q-block" id="q6">
+    <p><strong>6.</strong> The kids were so excited <span>___</span> the school holidays. There was a real buzz in the house all week.</p>
+    <div class="options">
+      <button class="opt-btn" onclick="checkMC(this,'q6','with','about')">with</button>
+      <button class="opt-btn" onclick="checkMC(this,'q6','for','about')">for</button>
+      <button class="opt-btn" onclick="checkMC(this,'q6','about','about')">about</button>
+      <button class="opt-btn" onclick="checkMC(this,'q6','at','about')">at</button>
+    </div>
+    <div class="feedback" id="q6-fb"></div>
+  </div>
+
+  <div class="q-block" id="q7">
+    <p><strong>7.</strong> There is no good reason <span>___</span> arriving late every single day — it affects the whole team.</p>
+    <div class="options">
+      <button class="opt-btn" onclick="checkMC(this,'q7','about','for')">about</button>
+      <button class="opt-btn" onclick="checkMC(this,'q7','of','for')">of</button>
+      <button class="opt-btn" onclick="checkMC(this,'q7','with','for')">with</button>
+      <button class="opt-btn" onclick="checkMC(this,'q7','for','for')">for</button>
+    </div>
+    <div class="feedback" id="q7-fb"></div>
+  </div>
+
+  <div class="q-block" id="q8">
+    <p><strong>8.</strong> She has been responsible <span>___</span> the social media accounts since the old coordinator left in January.</p>
+    <div class="options">
+      <button class="opt-btn" onclick="checkMC(this,'q8','about','for')">about</button>
+      <button class="opt-btn" onclick="checkMC(this,'q8','with','for')">with</button>
+      <button class="opt-btn" onclick="checkMC(this,'q8','to','for')">to</button>
+      <button class="opt-btn" onclick="checkMC(this,'q8','for','for')">for</button>
+    </div>
+    <div class="feedback" id="q8-fb"></div>
+  </div>
+
+  <!-- 1B Error correction -->
+  <h3 style="margin-top:1.3rem">1B 🔍 Spot the error</h3>
+  <p class="subtitle" style="font-size:.85rem;margin-bottom:.8rem">Each sentence has one prepositional phrase error. Choose the correct version. 👀</p>
+
+  <div class="q-block" id="q9">
+    <p><strong>9.</strong> "Your footy jumper is the same <em>to</em> mine — we must have bought it from the same shop in the CBD."</p>
+    <div class="options" style="flex-direction:column">
+      <button class="opt-btn" onclick="checkMC(this,'q9','same as mine','same as mine')">✅ … the same <strong>as</strong> mine</button>
+      <button class="opt-btn" onclick="checkMC(this,'q9','same to mine','same as mine')">Keep it: … the same <strong>to</strong> mine</button>
+      <button class="opt-btn" onclick="checkMC(this,'q9','same with mine','same as mine')">… the same <strong>with</strong> mine</button>
+    </div>
+    <div class="feedback" id="q9-fb"></div>
+  </div>
+
+  <div class="q-block" id="q10">
+    <p><strong>10.</strong> "He apologised <em>about</em> the manager for losing his temper during the shift briefing."</p>
+    <div class="options" style="flex-direction:column">
+      <button class="opt-btn" onclick="checkMC(this,'q10','apologised for','apologised to')">… apologised <strong>for</strong> the manager …</button>
+      <button class="opt-btn" onclick="checkMC(this,'q10','apologised to','apologised to')">… apologised <strong>to</strong> the manager …</button>
+      <button class="opt-btn" onclick="checkMC(this,'q10','apologised with','apologised to')">… apologised <strong>with</strong> the manager …</button>
+    </div>
+    <div class="feedback" id="q10-fb"></div>
+  </div>
+
+  <div class="q-block" id="q11">
+    <p><strong>11.</strong> "I borrowed my umbrella <em>to</em> Mia before she caught the train — hope she remembers to bring it back."</p>
+    <div class="options" style="flex-direction:column">
+      <button class="opt-btn" onclick="checkMC(this,'q11','lent my umbrella to','lent my umbrella to')">I <strong>lent</strong> my umbrella <strong>to</strong> Mia …</button>
+      <button class="opt-btn" onclick="checkMC(this,'q11','borrowed umbrella from','lent my umbrella to')">I <strong>borrowed</strong> my umbrella <strong>from</strong> Mia …</button>
+      <button class="opt-btn" onclick="checkMC(this,'q11','keep borrowed to','lent my umbrella to')">Keep it as is — no error</button>
+    </div>
+    <div class="feedback" id="q11-fb"></div>
+  </div>
+
+  <!-- 1C Matching -->
+  <h3 style="margin-top:1.3rem">1C 🔗 Match the phrase to its meaning</h3>
+  <p class="subtitle" style="font-size:.85rem;margin-bottom:.8rem">Click a phrase on the left, then click its matching meaning on the right. 🖱️</p>
+  <div class="match-grid" id="match-container">
+    <div class="match-left" id="match-left">
+      <button class="match-item" data-id="m1" onclick="matchSelect('left','m1')">reason for</button>
+      <button class="match-item" data-id="m2" onclick="matchSelect('left','m2')">keen on</button>
+      <button class="match-item" data-id="m3" onclick="matchSelect('left','m3')">rely on</button>
+      <button class="match-item" data-id="m4" onclick="matchSelect('left','m4')">belong to</button>
+      <button class="match-item" data-id="m5" onclick="matchSelect('left','m5')">cope with</button>
+    </div>
+    <div class="match-right" id="match-right">
+      <button class="match-item" data-id="m3" onclick="matchSelect('right','m3')">to trust someone or something strongly</button>
+      <button class="match-item" data-id="m5" onclick="matchSelect('right','m5')">to manage or deal with a difficulty</button>
+      <button class="match-item" data-id="m1" onclick="matchSelect('right','m1')">the explanation or motive behind something</button>
+      <button class="match-item" data-id="m2" onclick="matchSelect('right','m2')">to be enthusiastic about something (Aus English)</button>
+      <button class="match-item" data-id="m4" onclick="matchSelect('right','m4')">to be owned by someone</button>
+    </div>
+  </div>
+  <div class="feedback" id="match-fb" style="margin-top:.6rem"></div>
+  <div class="aus-tip" style="margin-top:.75rem"><span class="tip-icon">🌟</span><strong>"Keen on"</strong> is especially common in Australian English — e.g. "Are you keen on coming to the footy on Saturday?"</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PART 2 - CONVERSATION BUILDING
+════════════════════════════════════════════════════════ -->
+<div id="p2" class="section-block" style="display:none">
+  <div class="section-tag">Part 2</div>
+  <div class="part-header">
+    <span class="ph-emoji">💬</span>
+    <div><div class="ph-text">Sentence &amp; conversation building</div><div class="ph-sub">Fill gaps in real Australian conversations</div></div>
+  </div>
+  <p class="subtitle">Complete each gap in these realistic Australian conversations. Choose from the dropdown menus. 🇦🇺</p>
+
+  <h3>2A ☕ A chat at a community centre</h3>
+  <p style="font-size:.85rem;color:var(--muted);margin-bottom:.75rem">Rania and Jess have just met at an English conversation group in Melbourne.</p>
+
+  <div class="dialogue-box" id="dial1">
+    <div class="dialogue-line">
+      <span class="speaker">Jess:</span>
+      <span class="line-text">Hey, welcome! Are you
+        <select class="inline-sel" id="d1q1" onchange="checkDialogue('d1q1','interested in','d1')">
+          <option value="">choose…</option>
+          <option value="interested about">interested about</option>
+          <option value="interested in">interested in</option>
+          <option value="interested with">interested with</option>
+        </select>
+        improving your English, or is there something else that brought you here?
+      </span>
+    </div>
+    <div class="dialogue-line">
+      <span class="speaker b">Rania:</span>
+      <span class="line-text">Both, really! I also want to meet people. I have been feeling a bit worried
+        <select class="inline-sel" id="d1q2" onchange="checkDialogue('d1q2','about','d1')">
+          <option value="">choose…</option>
+          <option value="about">about</option>
+          <option value="for">for</option>
+          <option value="with">with</option>
+        </select>
+        making new connections since I moved suburbs.
+      </span>
+    </div>
+    <div class="dialogue-line">
+      <span class="speaker">Jess:</span>
+      <span class="line-text">Oh, I totally get that. I rely
+        <select class="inline-sel" id="d1q3" onchange="checkDialogue('d1q3','on','d1')">
+          <option value="">choose…</option>
+          <option value="at">at</option>
+          <option value="about">about</option>
+          <option value="on">on</option>
+        </select>
+        places like this when things get tough. What are you
+        <select class="inline-sel" id="d1q4" onchange="checkDialogue('d1q4','thinking about','d1')">
+          <option value="">choose…</option>
+          <option value="thinking about">thinking about</option>
+          <option value="thinking for">thinking for</option>
+          <option value="thinking with">thinking with</option>
+        </select>
+        doing next to find work?
+      </span>
+    </div>
+    <div class="dialogue-line">
+      <span class="speaker b">Rania:</span>
+      <span class="line-text">Honestly, just applying for jobs. I have been applying
+        <select class="inline-sel" id="d1q5" onchange="checkDialogue('d1q5','for','d1')">
+          <option value="">choose…</option>
+          <option value="at">at</option>
+          <option value="to">to</option>
+          <option value="for">for</option>
+        </select>
+        jobs in admin but no luck yet.
+      </span>
+    </div>
+    <div class="dialogue-line">
+      <span class="speaker">Jess:</span>
+      <span class="line-text">Don't give up — keep at it! Oh, are you keen
+        <select class="inline-sel" id="d1q6" onchange="checkDialogue('d1q6','on','d1')">
+          <option value="">choose…</option>
+          <option value="about">about</option>
+          <option value="on">on</option>
+          <option value="for">for</option>
+        </select>
+        joining us for a coffee after? A few of us usually head to the café down the road.
+      </span>
+    </div>
+    <div class="dialogue-line">
+      <span class="speaker b">Rania:</span>
+      <span class="line-text">That is exactly what I need. Honestly, the main cause
+        <select class="inline-sel" id="d1q7" onchange="checkDialogue('d1q7','of','d1')">
+          <option value="">choose…</option>
+          <option value="for">for</option>
+          <option value="from">from</option>
+          <option value="of">of</option>
+        </select>
+        my stress is just feeling so isolated.
+      </span>
+    </div>
+  </div>
+  <button class="check-btn" id="dial1-btn" onclick="checkAllDialogue('d1',['d1q1','d1q2','d1q3','d1q4','d1q5','d1q6','d1q7'],['interested in','about','on','thinking about','for','on','of'])">Check conversation ✅</button>
+  <div class="feedback" id="d1-fb" style="margin-top:.5rem"></div>
+
+  <h3 style="margin-top:1.4rem">2B 🏭 A workplace chat</h3>
+  <p style="font-size:.85rem;color:var(--muted);margin-bottom:.75rem">Sam and Dev are workmates catching up during a break at a warehouse in Perth.</p>
+
+  <div class="dialogue-box" id="dial2">
+    <div class="dialogue-line">
+      <span class="speaker">Dev:</span>
+      <span class="line-text">You look flat, mate. What is going on? Are you still dealing
+        <select class="inline-sel" id="d2q1" onchange="checkDialogue('d2q1','with','d2')">
+          <option value="">choose…</option>
+          <option value="about">about</option>
+          <option value="with">with</option>
+          <option value="for">for</option>
+        </select>
+        that issue with the roster?
+      </span>
+    </div>
+    <div class="dialogue-line">
+      <span class="speaker b">Sam:</span>
+      <span class="line-text">Yeah. I complained
+        <select class="inline-sel" id="d2q2" onchange="checkDialogue('d2q2','to','d2')">
+          <option value="">choose…</option>
+          <option value="at">at</option>
+          <option value="about">about</option>
+          <option value="to">to</option>
+        </select>
+        the supervisor last week but nothing has changed.
+      </span>
+    </div>
+    <div class="dialogue-line">
+      <span class="speaker">Dev:</span>
+      <span class="line-text">That is rough. What exactly are you angry
+        <select class="inline-sel" id="d2q3" onchange="checkDialogue('d2q3','about','d2')">
+          <option value="">choose…</option>
+          <option value="with">with</option>
+          <option value="about">about</option>
+          <option value="on">on</option>
+        </select>
+        — is it the weekend shifts or something else?
+      </span>
+    </div>
+    <div class="dialogue-line">
+      <span class="speaker b">Sam:</span>
+      <span class="line-text">The short notice. I found out this arvo I am working Saturday. I have already made plans and I am really sick
+        <select class="inline-sel" id="d2q4" onchange="checkDialogue('d2q4','of','d2')">
+          <option value="">choose…</option>
+          <option value="of">of</option>
+          <option value="about">about</option>
+          <option value="with">with</option>
+        </select>
+        being messed around like this.
+      </span>
+    </div>
+    <div class="dialogue-line">
+      <span class="speaker">Dev:</span>
+      <span class="line-text">I hear you. Maybe talk to HR? You are responsible
+        <select class="inline-sel" id="d2q5" onchange="checkDialogue('d2q5','for','d2')">
+          <option value="">choose…</option>
+          <option value="about">about</option>
+          <option value="with">with</option>
+          <option value="for">for</option>
+        </select>
+        knowing your rights too.
+      </span>
+    </div>
+    <div class="dialogue-line">
+      <span class="speaker b">Sam:</span>
+      <span class="line-text">You are right. It is really hard to cope
+        <select class="inline-sel" id="d2q6" onchange="checkDialogue('d2q6','with','d2')">
+          <option value="">choose…</option>
+          <option value="at">at</option>
+          <option value="on">on</option>
+          <option value="with">with</option>
+        </select>
+        all this stress, but I need to actually say something properly.
+      </span>
+    </div>
+  </div>
+  <button class="check-btn" id="dial2-btn" onclick="checkAllDialogue('d2',['d2q1','d2q2','d2q3','d2q4','d2q5','d2q6'],['with','to','about','of','for','with'])">Check conversation ✅</button>
+  <div class="feedback" id="d2-fb" style="margin-top:.5rem"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PART 3 - COMMUNICATIVE PRACTICE
+════════════════════════════════════════════════════════ -->
+<div id="p3" class="section-block" style="display:none">
+  <div class="section-tag">Part 3</div>
+  <div class="part-header">
+    <span class="ph-emoji">🗣️</span>
+    <div><div class="ph-text">Communicative practice</div><div class="ph-sub">Choose the most natural response for each situation</div></div>
+  </div>
+  <p class="subtitle">Think carefully — only one option uses the prepositional phrase correctly <em>and</em> fits the situation. 🤔</p>
+
+  <h3>3A 🎭 Choose the most natural response</h3>
+
+  <div class="q-block" id="q-r1">
+    <p><strong>Situation 1 🎉:</strong> Your friend says: "I just passed my driving test — finally!"<br>You want to express how positive you feel about their success. Which response is most natural?</p>
+    <div class="resp-grid">
+      <button class="resp-opt" onclick="checkResp(this,'q-r1','B')">A. "Oh wow, you must be really angry about the result!"</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r1','B')">B. "That is brilliant — you should be so proud of yourself!"</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r1','B')">C. "I am worried about you passing the test."</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r1','B')">D. "Are you used to driving on the highway yet?"</button>
+    </div>
+    <div class="feedback" id="q-r1-fb"></div>
+  </div>
+
+  <div class="q-block" id="q-r2">
+    <p><strong>Situation 2 🤝:</strong> You want to ask a new classmate what they enjoy doing in their free time. Which question uses a prepositional phrase correctly?</p>
+    <div class="resp-grid">
+      <button class="resp-opt" onclick="checkResp(this,'q-r2','C')">A. "What are you good at doing on weekends?"</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r2','C')">B. "Are you interested about any hobbies here?"</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r2','C')">C. "What are you keen on doing in your spare time?"</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r2','C')">D. "Do you think about doing anything fun on weekends?"</button>
+    </div>
+    <div class="feedback" id="q-r2-fb"></div>
+    <div class="aus-tip"><span class="tip-icon">🌟</span><strong>Aussie English:</strong> "Keen on" is very common in casual Australian conversation — it sounds friendly and natural. Note that option A is grammatically correct but asks about <em>skill</em>, not what someone <em>enjoys</em>.</div>
+  </div>
+
+  <div class="q-block" id="q-r3">
+    <p><strong>Situation 3 💼:</strong> Your manager made a mistake on your payslip and you need to raise it politely. Which sentence is correct?</p>
+    <div class="resp-grid">
+      <button class="resp-opt" onclick="checkResp(this,'q-r3','A')">A. "I would like to talk to you about an error on my payslip."</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r3','A')">B. "I need to talk about you regarding a payslip error."</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r3','A')">C. "Can I complain to you about my payslip error?"</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r3','A')">D. "I want to talk to you for an error I found."</button>
+    </div>
+    <div class="feedback" id="q-r3-fb"></div>
+    <div class="aus-tip"><span class="tip-icon">💡</span><strong>Note:</strong> Option A uses "talk to (person) + about (topic)" — the correct structure. Option C is grammatically possible but "complain" sounds too aggressive for raising a payslip issue politely.</div>
+  </div>
+
+  <div class="q-block" id="q-r4">
+    <p><strong>Situation 4 🎓:</strong> A classmate is confused about two types of visa and asks you to explain. Which sentence uses a prepositional phrase correctly?</p>
+    <div class="resp-grid">
+      <button class="resp-opt" onclick="checkResp(this,'q-r4','B')">A. "There is a big difference of a student visa and a work visa."</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r4','B')">B. "Let me explain the difference between a student visa and a work visa."</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r4','B')">C. "The difference for both visas is something I can tell you about."</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r4','B')">D. "There is a difference from a student visa to a work visa."</button>
+    </div>
+    <div class="feedback" id="q-r4-fb"></div>
+  </div>
+
+  <h3 style="margin-top:1.3rem">3B 💭 What would you say?</h3>
+  <p class="subtitle" style="font-size:.85rem;margin-bottom:.8rem">Choose the sentence that best completes each short exchange. 🗨️</p>
+
+  <div class="q-block" id="q-r5">
+    <p><strong>5 🌡️</strong> A: "How are you finding living in Canberra? Is it much different from what you expected?"<br><em>Choose the best reply:</em></p>
+    <div class="resp-grid">
+      <button class="resp-opt" onclick="checkResp(this,'q-r5','B')">A. "Yes, it is different from what I thought it would be like."</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r5','B')">B. "Yeah, it is pretty different to what I imagined — especially the cold!"</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r5','B')">C. "It is the same as I was thinking before I arrived."</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r5','B')">D. "Very different from any city I have lived in before."</button>
+    </div>
+    <div class="feedback" id="q-r5-fb"></div>
+    <div class="aus-tip"><span class="tip-icon">🇦🇺</span><strong>Australian English tip:</strong> Both "different from" and "different to" are correct — but "different to" is the distinctly Australian/British form. Option B is the best answer because it uses the Australian form <em>and</em> gives a natural, full reply.</div>
+  </div>
+
+  <div class="q-block" id="q-r6">
+    <p><strong>6 😟</strong> A: "I heard you have been struggling a bit lately. Is everything alright?"<br><em>Choose the most natural reply using a prepositional phrase:</em></p>
+    <div class="resp-grid">
+      <button class="resp-opt" onclick="checkResp(this,'q-r6','C')">A. "Yeah, I have been worried about the rent going up again."</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r6','C')">B. "Honestly, I am used to dealing with all the changes."</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r6','C')">C. "A bit, yeah. I am really struggling to cope with everything at the moment."</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r6','C')">D. "I am just sick of things — it is nothing to worry about."</button>
+    </div>
+    <div class="feedback" id="q-r6-fb"></div>
+    <div class="aus-tip"><span class="tip-icon">💡</span><strong>Note:</strong> Options A and D are grammatically correct but don't confirm they are struggling. Option B suggests coping fine. Only option C directly and naturally answers "yes, I am struggling" — which matches the situation.</div>
+  </div>
+
+  <div class="q-block" id="q-r7">
+    <p><strong>7 💻</strong> A: "Do you know whose laptop this is? It was left on the table."<br><em>Which reply uses a prepositional phrase correctly?</em></p>
+    <div class="resp-grid">
+      <button class="resp-opt" onclick="checkResp(this,'q-r7','A')">A. "I think it belongs to the new volunteer who started on Monday."</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r7','A')">B. "It could belong at the person who works in room three."</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r7','A')">C. "Maybe it belongs from someone on the afternoon shift."</button>
+      <button class="resp-opt" onclick="checkResp(this,'q-r7','A')">D. "It belongs for the woman who sits by the window."</button>
+    </div>
+    <div class="feedback" id="q-r7-fb"></div>
+  </div>
+
+  <h3 style="margin-top:1.3rem">3C ✍️ Form a question</h3>
+  <p class="subtitle" style="font-size:.85rem;margin-bottom:.8rem">Type the missing preposition to complete each question. Press Enter or click Check. ⌨️</p>
+
+  <div class="q-block" id="fq1">
+    <p><strong>8.</strong> "What are you thinking ________ doing after you finish the course?" <em>(deeper reflection)</em></p>
+    <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+      <input class="blank-input" id="fq1-in" placeholder="preposition" onkeydown="if(event.key==='Enter')checkFill('fq1','about')">
+      <button class="check-btn" style="padding:.35rem .8rem;font-size:.82rem" onclick="checkFill('fq1','about')">Check</button>
+    </div>
+    <div class="feedback" id="fq1-fb"></div>
+  </div>
+
+  <div class="q-block" id="fq2">
+    <p><strong>9.</strong> "Are you used ________ taking public transport, or do you prefer to drive?"</p>
+    <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+      <input class="blank-input" id="fq2-in" placeholder="preposition" onkeydown="if(event.key==='Enter')checkFill('fq2','to')">
+      <button class="check-btn" style="padding:.35rem .8rem;font-size:.82rem" onclick="checkFill('fq2','to')">Check</button>
+    </div>
+    <div class="feedback" id="fq2-fb"></div>
+  </div>
+
+  <div class="q-block" id="fq3">
+    <p><strong>10.</strong> "Who are you most grateful ________ in your life right now?" <em>(Think: grateful + person)</em></p>
+    <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+      <input class="blank-input" id="fq3-in" placeholder="preposition" onkeydown="if(event.key==='Enter')checkFill('fq3','to')">
+      <button class="check-btn" style="padding:.35rem .8rem;font-size:.82rem" onclick="checkFill('fq3','to')">Check</button>
+    </div>
+    <div class="feedback" id="fq3-fb"></div>
+    <div class="aus-tip"><span class="tip-icon">ℹ️</span><strong>Note:</strong> "Grateful to" is used for a <em>person</em>; "grateful for" is used for a <em>thing or situation</em>. This question asks about a person, so "to" is correct.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     ANSWER KEY
+════════════════════════════════════════════════════════ -->
+<div id="anskey" class="key-section" style="display:none">
+  <div class="section-tag" style="background:#EEEEFF;color:#4A4A8A">🔑 Answer key</div>
+  <h2 style="color:#4A4A8A">Complete answer key</h2>
+  <p style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">Use this to check your work or review after completing the activities.</p>
+
+  <h3 style="color:var(--teal);margin-bottom:.5rem">Part 1A: Multiple choice</h3>
+  <div class="key-row"><span class="key-num">1</span><span class="key-ans">with</span><span class="key-note">cope with = manage a difficulty</span></div>
+  <div class="key-row"><span class="key-num">2</span><span class="key-ans">for</span><span class="key-note">apply for = a job, course or position</span></div>
+  <div class="key-row"><span class="key-num">3</span><span class="key-ans">at</span><span class="key-note">good at = a skill or ability</span></div>
+  <div class="key-row"><span class="key-num">4</span><span class="key-ans">of</span><span class="key-note">proud of = fixed expression</span></div>
+  <div class="key-row"><span class="key-num">5</span><span class="key-ans">in</span><span class="key-note">arrive in = city or country</span></div>
+  <div class="key-row"><span class="key-num">6</span><span class="key-ans">about</span><span class="key-note">excited about = plans or events</span></div>
+  <div class="key-row"><span class="key-num">7</span><span class="key-ans">for</span><span class="key-note">reason for = noun + preposition collocation</span></div>
+  <div class="key-row"><span class="key-num">8</span><span class="key-ans">for</span><span class="key-note">responsible for = a duty or task</span></div>
+
+  <h3 style="color:var(--teal);margin-bottom:.5rem;margin-top:1rem">Part 1B: Spot the error</h3>
+  <div class="key-row"><span class="key-num">9</span><span class="key-ans">same as</span><span class="key-note">"same as" for comparisons — "same to" is not standard</span></div>
+  <div class="key-row"><span class="key-num">10</span><span class="key-ans">apologised to</span><span class="key-note">"apologise to" = the person; "apologise for" = the reason</span></div>
+  <div class="key-row"><span class="key-num">11</span><span class="key-ans">lent … to</span><span class="key-note">"borrow from" (you receive); "lend to" (you give)</span></div>
+
+  <h3 style="color:var(--teal);margin-bottom:.5rem;margin-top:1rem">Part 1C: Matching</h3>
+  <div class="key-row"><span class="key-ans">reason for</span><span class="key-note">the explanation or motive behind something</span></div>
+  <div class="key-row"><span class="key-ans">keen on</span><span class="key-note">to be enthusiastic about something (Aus English)</span></div>
+  <div class="key-row"><span class="key-ans">rely on</span><span class="key-note">to trust someone or something strongly</span></div>
+  <div class="key-row"><span class="key-ans">belong to</span><span class="key-note">to be owned by someone</span></div>
+  <div class="key-row"><span class="key-ans">cope with</span><span class="key-note">to manage or deal with a difficulty</span></div>
+
+  <h3 style="color:var(--teal);margin-bottom:.5rem;margin-top:1rem">Part 2A: Community centre conversation</h3>
+  <div class="key-row"><span class="key-num">1</span><span class="key-ans">interested in</span><span class="key-note">interested in + topic/activity</span></div>
+  <div class="key-row"><span class="key-num">2</span><span class="key-ans">worried about</span><span class="key-note">worried about + situation or concern</span></div>
+  <div class="key-row"><span class="key-num">3</span><span class="key-ans">rely on</span><span class="key-note">rely on = strong dependence or trust</span></div>
+  <div class="key-row"><span class="key-num">4</span><span class="key-ans">thinking about</span><span class="key-note">think about = deeper consideration or plans</span></div>
+  <div class="key-row"><span class="key-num">5</span><span class="key-ans">applying for</span><span class="key-note">apply for = jobs, courses, grants</span></div>
+  <div class="key-row"><span class="key-num">6</span><span class="key-ans">keen on</span><span class="key-note">keen on = very common in Australian English</span></div>
+  <div class="key-row"><span class="key-num">7</span><span class="key-ans">cause of</span><span class="key-note">cause of = noun collocation; not "cause for"</span></div>
+
+  <h3 style="color:var(--teal);margin-bottom:.5rem;margin-top:1rem">Part 2B: Workplace conversation</h3>
+  <div class="key-row"><span class="key-num">1</span><span class="key-ans">dealing with</span><span class="key-note">deal with = manage a problem or situation</span></div>
+  <div class="key-row"><span class="key-num">2</span><span class="key-ans">complained to</span><span class="key-note">complain to = the person; complain about = the problem</span></div>
+  <div class="key-row"><span class="key-num">3</span><span class="key-ans">angry about</span><span class="key-note">angry about = situation; angry with = person</span></div>
+  <div class="key-row"><span class="key-num">4</span><span class="key-ans">sick of</span><span class="key-note">sick of = tired of something (fixed expression)</span></div>
+  <div class="key-row"><span class="key-num">5</span><span class="key-ans">responsible for</span><span class="key-note">responsible for = duty, role or cause</span></div>
+  <div class="key-row"><span class="key-num">6</span><span class="key-ans">cope with</span><span class="key-note">cope with = manage a difficulty</span></div>
+
+  <h3 style="color:var(--teal);margin-bottom:.5rem;margin-top:1rem">Part 3: Communicative practice</h3>
+  <div class="key-row"><span class="key-num">1</span><span class="key-ans">B</span><span class="key-note">"proud of yourself" — natural, positive response to good news</span></div>
+  <div class="key-row"><span class="key-num">2</span><span class="key-ans">C</span><span class="key-note">"keen on doing" — correct and natural Australian English; asks about enjoyment</span></div>
+  <div class="key-row"><span class="key-num">3</span><span class="key-ans">A</span><span class="key-note">"talk to you about" — correct: talk to (person) + about (topic); most polite option</span></div>
+  <div class="key-row"><span class="key-num">4</span><span class="key-ans">B</span><span class="key-note">"difference between" — correct noun + preposition collocation for comparing two things</span></div>
+  <div class="key-row"><span class="key-num">5</span><span class="key-ans">B</span><span class="key-note">"different to" — the distinctly Australian/British form; gives a full, natural reply</span></div>
+  <div class="key-row"><span class="key-num">6</span><span class="key-ans">C</span><span class="key-note">"cope with" = manage difficulties; the only option that confirms struggling</span></div>
+  <div class="key-row"><span class="key-num">7</span><span class="key-ans">A</span><span class="key-note">"belong to" = be owned by someone; only A uses the correct preposition</span></div>
+  <div class="key-row"><span class="key-num">8</span><span class="key-ans">about</span><span class="key-note">"think about" = deeper consideration or reflection</span></div>
+  <div class="key-row"><span class="key-num">9</span><span class="key-ans">to</span><span class="key-note">"used to" = accustomed to; fixed expression</span></div>
+  <div class="key-row"><span class="key-num">10</span><span class="key-ans">to</span><span class="key-note">"grateful to" = for a person; "grateful for" = for a thing or situation</span></div>
+</div>
+
+<div class="completion-banner" id="completion-banner">
+  <h2>🎉 Activity complete!</h2>
+  <p id="completion-msg">Well done for finishing all the activities!</p>
+</div>
+</div>
+
+<script>
+let correct=0, attempted=0, totalQ=28;
+
+function updateScore(){
+  document.getElementById('sc-correct').textContent=correct;
+  document.getElementById('sc-pct').textContent=attempted>0?Math.round(correct/attempted*100)+'%':'0%';
+  document.getElementById('sc-remaining').textContent=Math.max(0,totalQ-attempted);
+  document.getElementById('progress').style.width=Math.min(100,Math.round(attempted/totalQ*100))+'%';
+  if(attempted>=totalQ){
+    const b=document.getElementById('completion-banner');
+    b.classList.add('show');
+    b.querySelector('#completion-msg').textContent='You scored '+correct+' out of '+totalQ+'. Great work! Review the answer key if you want to check your thinking.';
+  }
+}
+
+function checkMC(btn,qid,chosen,answer){
+  const block=document.getElementById(qid);
+  if(block.dataset.done) return;
+  block.dataset.done='1';
+  attempted++;
+  const btns=block.querySelectorAll('.opt-btn');
+  btns.forEach(b=>b.classList.add('locked'));
+  const fb=document.getElementById(qid+'-fb');
+  fb.classList.add('show');
+  if(chosen===answer){
+    btn.classList.add('correct');
+    fb.classList.add('ok');
+    fb.textContent='✓ Correct! "'+answer+'" is the right preposition here.';
+    correct++;
+  } else {
+    btn.classList.add('wrong');
+    fb.classList.add('bad');
+    fb.textContent='✗ Not quite. The correct answer is "'+answer+'".';
+    btns.forEach(b=>{if(b.textContent.trim()===answer||b.textContent.includes(answer)) b.classList.add('correct');});
+  }
+  updateScore();
+}
+
+function checkResp(btn,qid,answer){
+  const block=document.getElementById(qid);
+  if(block.dataset.done) return;
+  block.dataset.done='1';
+  attempted++;
+  const btns=block.querySelectorAll('.resp-opt');
+  btns.forEach(b=>b.classList.add('locked'));
+  const fb=document.getElementById(qid+'-fb');
+  fb.classList.add('show');
+  const letter=btn.textContent.trim().charAt(0);
+  if(letter===answer){
+    btn.classList.add('correct');
+    fb.classList.add('ok');
+    fb.textContent='✓ Correct! Option '+answer+' uses the right prepositional phrase for this situation.';
+    correct++;
+  } else {
+    btn.classList.add('wrong');
+    fb.classList.add('bad');
+    fb.textContent='✗ Not quite. Option '+answer+' is the most natural response here. Check the answer key for the explanation.';
+    btns.forEach(b=>{if(b.textContent.trim().charAt(0)===answer) b.classList.add('correct');});
+  }
+  updateScore();
+}
+
+function checkFill(qid,answer){
+  const inp=document.getElementById(qid+'-in');
+  if(inp.dataset.done) return;
+  const val=inp.value.trim().toLowerCase();
+  if(!val) return;
+  inp.dataset.done='1';
+  attempted++;
+  inp.disabled=true;
+  const fb=document.getElementById(qid+'-fb');
+  fb.classList.add('show');
+  if(val===answer){
+    inp.classList.add('correct-input');
+    fb.classList.add('ok');
+    fb.textContent='✓ Correct! "'+answer+'" is right.';
+    correct++;
+  } else {
+    inp.classList.add('wrong-input');
+    fb.classList.add('bad');
+    fb.textContent='✗ Not quite. The correct preposition is "'+answer+'".';
+  }
+  updateScore();
+}
+
+let matchLeft=null,matchRight=null,matchCorrect=0;
+const matchAnswers={m1:'m1',m2:'m2',m3:'m3',m4:'m4',m5:'m5'};
+const matchDone={};
+
+function matchSelect(side,id){
+  if(matchDone[id]) return;
+  if(side==='left'){
+    document.querySelectorAll('#match-left .match-item').forEach(b=>{if(!b.dataset.matched) b.classList.remove('selected')});
+    const el=document.querySelector('#match-left [data-id="'+id+'"]');
+    el.classList.add('selected');
+    matchLeft=id;
+  } else {
+    document.querySelectorAll('#match-right .match-item').forEach(b=>{if(!b.dataset.matched) b.classList.remove('selected')});
+    const el=document.querySelector('#match-right [data-id="'+id+'"]');
+    el.classList.add('selected');
+    matchRight=id;
+  }
+  if(matchLeft && matchRight){
+    attempted++;
+    const lEl=document.querySelector('#match-left [data-id="'+matchLeft+'"]');
+    const rEl=document.querySelector('#match-right [data-id="'+matchRight+'"]');
+    if(matchAnswers[matchLeft]===matchRight){
+      lEl.classList.remove('selected'); lEl.classList.add('matched-ok'); lEl.dataset.matched='1';
+      rEl.classList.remove('selected'); rEl.classList.add('matched-ok'); rEl.dataset.matched='1';
+      matchDone[matchLeft]=1; matchDone[matchRight]=1;
+      matchCorrect++; correct++;
+      if(matchCorrect===5){
+        const fb=document.getElementById('match-fb');
+        fb.classList.add('show','ok');
+        fb.textContent='✓ All matches correct! Well done! 🎉';
+      }
+    } else {
+      lEl.classList.remove('selected'); lEl.classList.add('matched-bad');
+      rEl.classList.remove('selected'); rEl.classList.add('matched-bad');
+      setTimeout(()=>{lEl.classList.remove('matched-bad'); rEl.classList.remove('matched-bad');},1000);
+      const fb=document.getElementById('match-fb');
+      fb.classList.add('show','bad');
+      fb.textContent='✗ That pair does not match. Try again!';
+      setTimeout(()=>{fb.classList.remove('show','bad');},1500);
+    }
+    matchLeft=null; matchRight=null;
+    updateScore();
+  }
+}
+
+function checkDialogue(selId,answer,dialId){
+  const sel=document.getElementById(selId);
+  if(sel.dataset.done) return;
+  if(!sel.value) return;
+  sel.dataset.done='1';
+  if(sel.value===answer){
+    sel.classList.add('correct-sel');
+  } else {
+    sel.classList.add('wrong-sel');
+  }
+}
+
+function checkAllDialogue(dialId,selIds,answers){
+  let right=0;
+  selIds.forEach((sid,i)=>{
+    const sel=document.getElementById(sid);
+    sel.disabled=true;
+    if(sel.value===answers[i]){
+      sel.classList.add('correct-sel');
+      right++;
+    } else {
+      sel.classList.add('wrong-sel');
+    }
+  });
+  attempted+=selIds.length;
+  correct+=right;
+  const fb=document.getElementById(dialId+'-fb');
+  fb.classList.add('show');
+  if(right===selIds.length){
+    fb.classList.add('ok');
+    fb.textContent='✓ Perfect! All '+selIds.length+' gaps are correct. 🎉';
+  } else {
+    fb.classList.add('info');
+    fb.textContent='You got '+right+' out of '+selIds.length+' correct. Gaps in red are incorrect — check the answer key below.';
+  }
+  const btnId=dialId==='d1'?'dial1-btn':'dial2-btn';
+  document.getElementById(btnId).disabled=true;
+  updateScore();
+}
+
+function showTab(id,btn){
+  ['p1','p2','p3','anskey'].forEach(t=>{
+    const el=document.getElementById(t);
+    if(el) el.style.display='none';
+  });
+  document.getElementById(id).style.display='block';
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    b.classList.remove('active');
+    b.setAttribute('aria-selected','false');
+  });
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected','true');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
